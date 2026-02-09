@@ -1,0 +1,68 @@
+{
+  "name": "diy-agent",
+  "displayName": "DIY Agent",
+  "description": "A DIY AI Agent for VS Code (just for fun)",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.108.2"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "diy-agent-sidebar",
+          "title": "DIY Agent",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "diy-agent-sidebar": [
+        {
+          "type": "webview",
+          "id": "diy-agent.chatView",
+          "name": "Chat",
+          "visibility": "visible"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "diy-agent.focus",
+        "title": "DIY Agent: Focus Chat"
+      }
+    ],
+    "configuration": {
+      "title": "DIY Agent",
+      "properties": {
+        "diy-agent.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your Anthropic API key"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "compile": "npm run typecheck && npm run build",
+    "watch": "npm run compile -- --sourcemap --watch",
+    "package": "npm run compile -- --minify"
+  },
+  "devDependencies": {
+    "@types/sanitize-html": "^2.16.0",
+    "@types/vscode": "^1.108.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "marked": "^17.0.1",
+    "sanitize-html": "^2.17.0"
+  }
+}
